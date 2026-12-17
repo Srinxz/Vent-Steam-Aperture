@@ -40,6 +40,11 @@ const LV=[
  vents:[{x:200,o:0},{x:390,o:1.8},{x:560,o:3.6},{x:730,o:5.4}],
  subs:[{x:140,y:385,fr:18},{x:310,y:315,fr:28},{x:400,y:220,fr:22},{x:665,y:310,fr:32},{x:690,y:460,fr:16}]}];
 let lv=0,st='title',k={},p,t,lives,inv,subs,flipT,slick,ir,wasHeld,mouse=0,score=0,base=0,msg='',msgT=0,clock=0,hs=0,moved=0,shot=0,fl=0;
+function begin(i){lv=i;const L=LV[i];p={x:50,y:GR,vx:0,vy:0,g:true,f:1};t=L.time;lives=3;inv=0;subs=L.subs.map(s=>({...s,done:false}));flipT=L.flip;slick=false;ir=48;wasHeld=false;score=base;moved=0;shot=0;fl=0;
+ st='play';document.getElementById('ov').style.display='none';}
+function flash(m){msg=m;msgT=2.6;}
+function end(win,why){st=win?'win':'lose';const o=document.getElementById('ov'),h=document.getElementById('oh'),pp=document.getElementById('op'),b=document.getElementById('go');o.style.display='flex';
+ if(win){const bonus=Math.ceil(t)*3+lives*100;score+=bonus;
 </script>
 </body>
 </html>
