@@ -94,6 +94,17 @@ function draw(){
  const tg=target();
  if(tg){const d=Math.abs(ir-tg.fr),ok=d<=L.tol,cx=tg.x+6,cy=tg.y-24;ctx.setLineDash([5,4]);ctx.strokeStyle='#ffd23f';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,tg.fr,0,7);ctx.stroke();ctx.setLineDash([]);
   ctx.strokeStyle=ok?'#5dff9a':'#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,ir,0,7);ctx.stroke();
+  for(let i=0;i<6;i++){const a=i*Math.PI/3+clock*.3;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*ir,cy+Math.sin(a)*ir);ctx.lineTo(cx+Math.cos(a+1.1)*(ir+6),cy+Math.sin(a+1.1)*(ir+6));ctx.stroke();}}
+ if(st!=='title'){ctx.globalAlpha=inv>0&&Math.floor(clock*12)%2?.35:1;ctx.fillStyle='#e8c46a';ctx.fillRect(p.x-9,p.y-26,18,22);ctx.fillStyle='#4a5a6a';ctx.fillRect(p.x-7,p.y-4,5,4);ctx.fillRect(p.x+2,p.y-4,5,4);ctx.fillStyle='#202830';ctx.fillRect(p.x-8,p.y-34,16,10);ctx.fillStyle='#9fe6ff';ctx.beginPath();ctx.arc(p.x+p.f*4,p.y-29,3.5,0,7);ctx.fill();ctx.globalAlpha=1;}
+ if(fl>0){ctx.fillStyle='rgba(255,255,255,'+fl*3+')';ctx.fillRect(0,0,W,H);}
+ ctx.fillStyle='rgba(18,10,28,.88)';ctx.fillRect(0,0,W,28);
+ txt('Level '+(lv+1)+': '+L.name,10,20,19);txt('Shots '+subs.filter(s=>s.done).length+'/'+subs.length,250,20,19);txt('Score '+score,340,20,19);
+ txt('Light',440,20,19);ctx.fillStyle='#000';ctx.fillRect(485,8,110,12);ctx.fillStyle=f<.25?'#ff6a55':'#ffb347';ctx.fillRect(485,8,110*f,12);
+ txt('Lives '+'♥'.repeat(Math.max(0,lives)),610,20,19,'left','#ff7a8a');
+ txt((slick?'SLICK':'GRIP')+' '+Math.ceil(flipT),705,20,19,'left',slick?'#9fe6ff':'#e8c46a');
+ let h='';
+ if(st==='play'){if(msgT>0)h=msg;else if(lv===0){if(!moved)h='Move with A/D, jump with W or Space. Walk toward a black silhouette';else if(!shot&&tg)h='Hold F (or the mouse) to close the iris. Release when white ring meets the gold ring';else if(!shot)h='Climb the ledges to get within range of a silhouette';else h='Watch the floor timer: GRIP stops you, SLICK slides you';}
+  else if(!moved)h='Glowing vents erupt soon. Photograph all five before the light fades';}
 }
 </script>
 </body>
