@@ -33,6 +33,9 @@ button.alt{background:var(--panel);border:1px solid var(--line);color:var(--ink)
 <div id="bar"><span>Move: A/D or arrows &nbsp; Jump: W/Space &nbsp; Iris: hold F or mouse, release to shoot</span><button class="alt" id="rs">Restart level</button></div>
 <script>
 const W=800,H=500,GR=460,G=1400,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const LV=[
+{name:'Calm basin',time:90,tol:7,flip:10,ledges:[[150,380,140],[360,320,150],[580,380,140]],vents:[],
+ subs:[{x:220,y:380,fr:24},{x:435,y:320,fr:30},{x:650,y:380,fr:20}]},
 </script>
 </body>
 </html>
