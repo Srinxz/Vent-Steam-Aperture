@@ -74,6 +74,11 @@ function upd(dt){
  wasHeld=held;ir=held?Math.max(8,ir-55*dt):Math.min(48,ir+90*dt);
  for(let i=0;i<L.vents.length;i++){const v=L.vents[i];if(vstate(v)===2&&inv<=0&&Math.abs(p.x-v.x)<35&&p.y>170){lives--;inv=1.6;p.vy=-420;p.g=false;flash('Scalded by an eruption!');if(lives<=0)return end(false,'lives');}}
  if(t<=0){t=0;end(false,'time');}
+}
+function txt(q,x,y,sz,al,col){ctx.font='700 '+sz+'px "Barlow Condensed","Arial Narrow",Arial,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=col||'#f6ece4';ctx.fillText(q,x,y);}
+function mix(a,b,f){return a.map((v,i)=>Math.round(v+(b[i]-v)*f));}
+function crit(s){ctx.fillStyle=s.done?'#4aa89a':'#0b0710';ctx.beginPath();ctx.ellipse(s.x,s.y-22,13,9,0,0,7);ctx.fill();ctx.fillRect(s.x+8,s.y-40,4,20);ctx.beginPath();ctx.arc(s.x+12,s.y-42,5,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(s.x+16,s.y-43);ctx.lineTo(s.x+27,s.y-40);ctx.lineTo(s.x+16,s.y-39);ctx.fill();ctx.fillRect(s.x-4,s.y-14,2,14);ctx.fillRect(s.x+3,s.y-14,2,14);}
+}
 </script>
 </body>
 </html>
