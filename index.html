@@ -105,7 +105,12 @@ function draw(){
  let h='';
  if(st==='play'){if(msgT>0)h=msg;else if(lv===0){if(!moved)h='Move with A/D, jump with W or Space. Walk toward a black silhouette';else if(!shot&&tg)h='Hold F (or the mouse) to close the iris. Release when white ring meets the gold ring';else if(!shot)h='Climb the ledges to get within range of a silhouette';else h='Watch the floor timer: GRIP stops you, SLICK slides you';}
   else if(!moved)h='Glowing vents erupt soon. Photograph all five before the light fades';}
+ if(h){ctx.fillStyle='rgba(18,10,28,.88)';ctx.fillRect(50,H-34,700,28);txt(h,W/2,H-14,19,'center');}
 }
+let lastT=performance.now();
+function loop(n){const dt=Math.min(.033,(n-lastT)/1000);lastT=n;upd(dt);draw();requestAnimationFrame(loop);}
+begin(0);st='title';document.getElementById('ov').style.display='flex';
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
