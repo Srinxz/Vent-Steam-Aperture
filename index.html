@@ -92,6 +92,8 @@ function draw(){
  ctx.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<10;i++){ctx.beginPath();ctx.arc(250+i*55+Math.sin(clock+i)*8,GR-((clock*20+i*37)%120),12+(i%3)*4,0,7);ctx.fill();}
  subs.forEach(s=>{crit(s);});
  const tg=target();
+ if(tg){const d=Math.abs(ir-tg.fr),ok=d<=L.tol,cx=tg.x+6,cy=tg.y-24;ctx.setLineDash([5,4]);ctx.strokeStyle='#ffd23f';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,tg.fr,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=ok?'#5dff9a':'#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,ir,0,7);ctx.stroke();
 }
 </script>
 </body>
