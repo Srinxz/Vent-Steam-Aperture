@@ -82,6 +82,11 @@ function draw(){
  const L=LV[lv],f=Math.max(0,t/L.time),tc=mix([26,16,48],[240,150,90],f),bc=mix([60,30,60],[250,200,120],f);
  const gr=ctx.createLinearGradient(0,0,0,GR);gr.addColorStop(0,'rgb('+tc+')');gr.addColorStop(1,'rgb('+bc+')');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='rgba(30,16,40,.55)';ctx.beginPath();ctx.moveTo(0,GR);for(let x=0;x<=W;x+=40)ctx.lineTo(x,330+Math.sin(x*.013)*40);ctx.lineTo(W,GR);ctx.fill();
+ ctx.fillStyle=slick?'#5d7e96':'#3b2b33';ctx.fillRect(0,GR,W,H-GR);
+ if(slick){ctx.fillStyle='rgba(220,245,255,.35)';for(let x=(clock*40)%80-80;x<W;x+=80)ctx.fillRect(x,GR+2,40,3);}else{ctx.fillStyle='#2a1d24';for(let x=0;x<W;x+=26)ctx.fillRect(x,GR+8+(x*7%12),10,4);}
+ ctx.fillStyle='#2f9aa0';ctx.fillRect(250,GR+26,90,10);ctx.fillRect(520,GR+30,70,8);
+ L.ledges.forEach(l=>{ctx.fillStyle=slick?'#7aa0b8':'#5a4048';ctx.fillRect(l[0],l[1],l[2],14);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(l[0],l[1]+10,l[2],4);});
+ L.vents.forEach(v=>{const s=vstate(v);ctx.fillStyle='#262026';ctx.fillRect(v.x-22,GR-8,44,8);
 }
 </script>
 </body>
