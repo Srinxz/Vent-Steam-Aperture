@@ -78,6 +78,10 @@ function upd(dt){
 function txt(q,x,y,sz,al,col){ctx.font='700 '+sz+'px "Barlow Condensed","Arial Narrow",Arial,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=col||'#f6ece4';ctx.fillText(q,x,y);}
 function mix(a,b,f){return a.map((v,i)=>Math.round(v+(b[i]-v)*f));}
 function crit(s){ctx.fillStyle=s.done?'#4aa89a':'#0b0710';ctx.beginPath();ctx.ellipse(s.x,s.y-22,13,9,0,0,7);ctx.fill();ctx.fillRect(s.x+8,s.y-40,4,20);ctx.beginPath();ctx.arc(s.x+12,s.y-42,5,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(s.x+16,s.y-43);ctx.lineTo(s.x+27,s.y-40);ctx.lineTo(s.x+16,s.y-39);ctx.fill();ctx.fillRect(s.x-4,s.y-14,2,14);ctx.fillRect(s.x+3,s.y-14,2,14);}
+function draw(){
+ const L=LV[lv],f=Math.max(0,t/L.time),tc=mix([26,16,48],[240,150,90],f),bc=mix([60,30,60],[250,200,120],f);
+ const gr=ctx.createLinearGradient(0,0,0,GR);gr.addColorStop(0,'rgb('+tc+')');gr.addColorStop(1,'rgb('+bc+')');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(30,16,40,.55)';ctx.beginPath();ctx.moveTo(0,GR);for(let x=0;x<=W;x+=40)ctx.lineTo(x,330+Math.sin(x*.013)*40);ctx.lineTo(W,GR);ctx.fill();
 }
 </script>
 </body>
