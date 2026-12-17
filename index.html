@@ -52,6 +52,12 @@ document.getElementById('go').onclick=()=>{if(st==='title')begin(0);else if(st==
 document.getElementById('rs').onclick=()=>{if(st!=='title')begin(lv);};
 addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault();if(key==='r'&&st!=='title')begin(lv);});
 addEventListener('keyup',e=>{k[e.key.length===1?e.key.toLowerCase():e.key]=0;});
+cv.addEventListener('mousedown',()=>{mouse=1;});addEventListener('mouseup',()=>{mouse=0;});
+function vstate(v){const c=((clock+v.o)%7+7)%7;return c<3.3?0:c<4.8?1:2;}
+function target(){let b=null,bd=150;for(const s of subs){if(s.done)continue;const d=Math.hypot(p.x-s.x,p.y-14-(s.y-16));if(d<bd){bd=d;b=s;}}return b;}
+function upd(dt){
+ if(st!=='play')return;
+}
 </script>
 </body>
 </html>
