@@ -57,6 +57,13 @@ function vstate(v){const c=((clock+v.o)%7+7)%7;return c<3.3?0:c<4.8?1:2;}
 function target(){let b=null,bd=150;for(const s of subs){if(s.done)continue;const d=Math.hypot(p.x-s.x,p.y-14-(s.y-16));if(d<bd){bd=d;b=s;}}return b;}
 function upd(dt){
  if(st!=='play')return;
+ clock+=dt;t-=dt;inv-=dt;fl-=dt;if(msgT>0)msgT-=dt;
+ const L=LV[lv];
+ flipT-=dt;if(flipT<=0){slick=!slick;flipT=L.flip;flash(slick?'Floor is SLICK: you will slide':'Floor is GRIP: you stop at once');}
+ const dir=((k.ArrowRight||k.d)?1:0)-((k.ArrowLeft||k.a)?1:0);if(dir){p.f=dir;moved=1;}
+ const sl=slick&&p.g,ac=p.g?(sl?230:1900):900,fr=p.g?(sl?45:2300):260;
+ if(dir)p.vx+=dir*ac*dt;else p.vx=Math.sign(p.vx)*Math.max(0,Math.abs(p.vx)-fr*dt);
+ p.vx=Math.max(-190,Math.min(190,p.vx));
 }
 </script>
 </body>
