@@ -64,6 +64,13 @@ function upd(dt){
  const sl=slick&&p.g,ac=p.g?(sl?230:1900):900,fr=p.g?(sl?45:2300):260;
  if(dir)p.vx+=dir*ac*dt;else p.vx=Math.sign(p.vx)*Math.max(0,Math.abs(p.vx)-fr*dt);
  p.vx=Math.max(-190,Math.min(190,p.vx));
+ if((k.ArrowUp||k.w||k[' '])&&p.g){p.vy=-560;p.g=false;}
+ p.vy+=G*dt;const py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.x=Math.max(12,Math.min(W-12,p.x));p.g=false;
+ if(p.y>=GR){p.y=GR;p.vy=0;p.g=true;}
+ else if(p.vy>0)for(const l of L.ledges)if(p.x>l[0]-8&&p.x<l[0]+l[2]+8&&py<=l[1]+1&&p.y>=l[1]){p.y=l[1];p.vy=0;p.g=true;}
+ const held=k.f||mouse;
+ if(wasHeld&&!held&&ir<44){const s=target();if(s){const d=Math.abs(ir-s.fr);if(d<=L.tol){s.done=true;shot++;fl=.25;const sh=Math.round((1-d/L.tol)*100);score+=100+sh;flash('Sharp! +'+(100+sh));if(subs.every(q=>q.done))return end(true);}
+  else{t=Math.max(0,t-3);flash('Blurred shot: -3 s. Match the white ring to the gold ring');}}}
 }
 </script>
 </body>
