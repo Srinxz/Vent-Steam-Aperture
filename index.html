@@ -50,6 +50,8 @@ function end(win,why){st=win?'win':'lose';const o=document.getElementById('ov'),
  }else{h.textContent=why==='lives'?'Scalded by steam':'The light faded';pp.textContent=why==='lives'?'Eruption columns caught you three times. Watch for the glowing vent and move out when the dashed column appears.':'Dusk fell before the last silhouette was captured. Blurred shots cost 3 seconds, so line up the rings first.';b.textContent='Retry level '+(lv+1);}}
 document.getElementById('go').onclick=()=>{if(st==='title')begin(0);else if(st==='win'){if(lv===0)begin(1);else{base=0;begin(0);}}else begin(lv);};
 document.getElementById('rs').onclick=()=>{if(st!=='title')begin(lv);};
+addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault();if(key==='r'&&st!=='title')begin(lv);});
+addEventListener('keyup',e=>{k[e.key.length===1?e.key.toLowerCase():e.key]=0;});
 </script>
 </body>
 </html>
