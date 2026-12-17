@@ -71,7 +71,9 @@ function upd(dt){
  const held=k.f||mouse;
  if(wasHeld&&!held&&ir<44){const s=target();if(s){const d=Math.abs(ir-s.fr);if(d<=L.tol){s.done=true;shot++;fl=.25;const sh=Math.round((1-d/L.tol)*100);score+=100+sh;flash('Sharp! +'+(100+sh));if(subs.every(q=>q.done))return end(true);}
   else{t=Math.max(0,t-3);flash('Blurred shot: -3 s. Match the white ring to the gold ring');}}}
-}
+ wasHeld=held;ir=held?Math.max(8,ir-55*dt):Math.min(48,ir+90*dt);
+ for(let i=0;i<L.vents.length;i++){const v=L.vents[i];if(vstate(v)===2&&inv<=0&&Math.abs(p.x-v.x)<35&&p.y>170){lives--;inv=1.6;p.vy=-420;p.g=false;flash('Scalded by an eruption!');if(lives<=0)return end(false,'lives');}}
+ if(t<=0){t=0;end(false,'time');}
 </script>
 </body>
 </html>
