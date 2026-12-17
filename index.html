@@ -87,6 +87,11 @@ function draw(){
  ctx.fillStyle='#2f9aa0';ctx.fillRect(250,GR+26,90,10);ctx.fillRect(520,GR+30,70,8);
  L.ledges.forEach(l=>{ctx.fillStyle=slick?'#7aa0b8':'#5a4048';ctx.fillRect(l[0],l[1],l[2],14);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(l[0],l[1]+10,l[2],4);});
  L.vents.forEach(v=>{const s=vstate(v);ctx.fillStyle='#262026';ctx.fillRect(v.x-22,GR-8,44,8);
+  if(s===1){ctx.strokeStyle='rgba(255,230,160,'+(.4+.4*Math.sin(clock*14))+')';ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.strokeRect(v.x-35,170,70,GR-170);ctx.setLineDash([]);ctx.fillStyle='#ffd27a';ctx.fillRect(v.x-18,GR-12,36,4);}
+  if(s===2){const g2=ctx.createLinearGradient(0,170,0,GR);g2.addColorStop(0,'rgba(235,245,255,.35)');g2.addColorStop(1,'rgba(255,255,255,.85)');ctx.fillStyle=g2;ctx.fillRect(v.x-30,170,60,GR-170);ctx.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<6;i++)ctx.beginPath(),ctx.arc(v.x+Math.sin(clock*5+i)*18,GR-((clock*260+i*60)%290),10,0,7),ctx.fill();}});
+ ctx.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<10;i++){ctx.beginPath();ctx.arc(250+i*55+Math.sin(clock+i)*8,GR-((clock*20+i*37)%120),12+(i%3)*4,0,7);ctx.fill();}
+ subs.forEach(s=>{crit(s);});
+ const tg=target();
 }
 </script>
 </body>
